@@ -1,0 +1,366 @@
+/* Ultimate Uniform Theme: Periwinkle & Lavender Ash Spectrum */
+:root {
+  /* Colors from your precise purple palette */
+  --color-light-peri: #BBBDF6;  /* High-end Periwinkle for active glow */
+  --color-mid-peri: #9893DA;    /* Mid Periwinkle for accents and links */
+  --color-lav-ash: #797A9E;     /* Lavender Ash for secondary buttons & states */
+  --color-dark-grey: #72727E;   /* Dark Lavender Grey for text & primary buttons */
+  --color-deep-charcoal: #625F63; /* Deep Charcoal for strong emphasis */
+
+  /* Structural Ambient Themes */
+  --bg-gradient: linear-gradient(135deg, #f6f6fc 0%, #f0f0f7 50%, #e9eaf2 100%);
+  --text-main: var(--color-deep-charcoal);
+  --text-muted: var(--color-lav-ash);
+  
+  /* Reinforced Frosted Glassmorphism */
+  --glass-bg: rgba(255, 255, 255, 0.45);
+  --glass-border: rgba(255, 255, 255, 0.75);
+  --card-shadow: 0 10px 35px 0 rgba(121, 122, 158, 0.08);
+  
+  /* Cohesive Multi-Shade Purple Gradients */
+  --grad-add: linear-gradient(135deg, var(--color-light-peri), var(--color-mid-peri));
+  --grad-tried: linear-gradient(135deg, var(--color-lav-ash), var(--color-dark-grey));
+  --grad-want: linear-gradient(135deg, #e4e5fa, var(--color-light-peri));
+  --grad-danger: linear-gradient(135deg, #e8a0a2, #ba6879);
+
+  /* Holographic Periwinkle Halo */
+  --hologram-glow: 0 20px 45px rgba(152, 147, 218, 0.45), 0 0 25px rgba(187, 189, 246, 0.25);
+}
+
+/* ==========================================================================
+   GLOBAL & AMBIENT BACKGROUNDS
+   ========================================================================== */
+body {
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+  background: var(--bg-gradient);
+  background-size: 200% 200%;
+  animation: waveAmbient 12s ease infinite; /* Background slowly shifts */
+  background-attachment: fixed;
+  color: var(--text-main);
+  margin: 0;
+  padding: 60px 20px;
+  -webkit-font-smoothing: antialiased;
+}
+
+@keyframes waveAmbient {
+  0% { background-position: 0% 50%; }
+  50% { background-position: 100% 50%; }
+  100% { background-position: 0% 50%; }
+}
+
+/* ==========================================================================
+   STRUCTURE & NAVIGATION
+   ========================================================================== */
+header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  max-width: 1000px;
+  margin: 0 auto 50px auto;
+  padding-bottom: 25px;
+  border-bottom: 1px solid rgba(152, 147, 218, 0.15);
+}
+
+.form-page header {
+  max-width: 500px;
+}
+
+h1 {
+  text-transform: lowercase;
+  font-weight: 800;
+  letter-spacing: -1.5px;
+  margin: 0;
+  font-size: 2.9rem;
+  background: linear-gradient(45deg, var(--color-deep-charcoal), var(--color-dark-grey));
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+/* ==========================================================================
+   GLOSSY DYNAMIC BUTTONS
+   ========================================================================== */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  padding: 12px 26px;
+  background: var(--color-dark-grey);
+  color: white;
+  text-decoration: none;
+  border-radius: 30px; 
+  border: none;
+  cursor: pointer;
+  font-size: 0.85rem;
+  font-weight: 600;
+  letter-spacing: 0.8px;
+  text-transform: lowercase;
+  position: relative;
+  overflow: hidden;
+  box-shadow: 0 4px 15px rgba(0,0,0,0.03);
+  transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+}
+
+/* Gloss reflection shimmer effect */
+.btn::after {
+  content: '';
+  position: absolute;
+  top: -50%;
+  left: -60%;
+  width: 30%;
+  height: 200%;
+  background: rgba(255, 255, 255, 0.3);
+  transform: rotate(25deg);
+  transition: none;
+}
+
+.btn:hover::after {
+  left: 140%;
+  transition: all 0.6s ease-in-out;
+}
+
+.btn:hover {
+  transform: translateY(-4px) scale(1.02);
+  box-shadow: 0 10px 25px rgba(152, 147, 218, 0.25);
+}
+
+.btn:active {
+  transform: translateY(-1px) scale(0.98);
+}
+
+/* Main Top Add Button Gradients */
+.btn-add {
+  background: var(--grad-add);
+  box-shadow: 0 6px 20px rgba(152, 147, 218, 0.3);
+}
+.btn-add:hover {
+  box-shadow: 0 12px 30px rgba(152, 147, 218, 0.5);
+}
+
+/* Submit Buttons Inside Forms */
+.btn-submit {
+  background: linear-gradient(135deg, var(--color-dark-grey), var(--color-deep-charcoal));
+  width: 100%;
+  justify-content: center;
+  padding: 15px;
+  border-radius: 14px;
+  margin-top: 25px;
+}
+.btn-submit:hover {
+  box-shadow: 0 12px 30px rgba(152, 147, 218, 0.35);
+}
+
+/* ==========================================================================
+   HOMEPAGE CONTROLS & GRID CARDS
+   ========================================================================== */
+.filter-container {
+  margin-bottom: 40px;
+  font-size: 0.9rem;
+  letter-spacing: 0.5px;
+  text-transform: lowercase;
+}
+
+.filter-link {
+  color: var(--text-muted);
+  text-decoration: none;
+  padding: 8px 18px;
+  border-radius: 20px;
+  background: transparent;
+  transition: all 0.3s cubic-bezier(0.165, 0.84, 0.44, 1);
+  border: 1px solid transparent;
+}
+
+.filter-link.active {
+  color: var(--color-deep-charcoal);
+  background: white;
+  box-shadow: 0 4px 15px rgba(152, 147, 218, 0.15);
+  border-color: rgba(255, 255, 255, 0.9);
+  font-weight: 600;
+}
+
+.snack-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(290px, 1fr));
+  gap: 35px;
+  max-width: 1000px;
+  margin: 0 auto;
+}
+
+/* Immersive Glassmorphism Cards with Purple Aurora Backlight */
+.snack-card {
+  background: var(--glass-bg);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  border-radius: 28px; 
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  border: 1px solid var(--glass-border);
+  box-shadow: var(--card-shadow);
+  transform: perspective(1000px) rotateX(0deg) rotateY(0deg);
+  transition: all 0.5s cubic-bezier(0.165, 0.84, 0.44, 1);
+}
+
+.snack-card:hover {
+  transform: perspective(1000px) translateY(-14px) rotateX(2.5deg);
+  background: rgba(255, 255, 255, 0.82);
+  border-color: rgba(187, 189, 246, 0.45); 
+  box-shadow: var(--hologram-glow);
+}
+
+.snack-img {
+  width: 100%;
+  height: 220px;
+  object-fit: cover;
+  transition: transform 0.6s cubic-bezier(0.165, 0.84, 0.44, 1);
+}
+
+.snack-card:hover .snack-img {
+  transform: scale(1.06);
+}
+
+.snack-info {
+  padding: 26px;
+  display: flex;
+  flex-direction: column;
+  flex-grow: 1;
+}
+
+.snack-info h3 {
+  margin: 0 0 10px 0;
+  font-size: 1.45rem;
+  font-weight: 600;
+  letter-spacing: -0.4px;
+}
+
+/* Purple Themed Status Tags */
+.status-tag {
+  font-size: 0.7rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 1.2px;
+  padding: 5px 12px;
+  border-radius: 8px;
+  display: inline-block;
+  align-start: flex-start;
+  margin-bottom: 25px;
+  color: white;
+}
+
+.tried .status-tag {
+  background: var(--grad-tried);
+  box-shadow: 0 4px 12px rgba(121, 122, 158, 0.3);
+}
+
+.snack-card:not(.tried) .status-tag {
+  background: var(--grad-want);
+  color: var(--color-deep-charcoal);
+  box-shadow: 0 4px 12px rgba(187, 189, 246, 0.35);
+}
+
+.card-actions {
+  margin-top: auto;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  border-top: 1px solid rgba(152, 147, 218, 0.1);
+  padding-top: 20px;
+}
+
+.btn-small {
+  padding: 7px 14px;
+  font-size: 0.75rem;
+  font-weight: 600;
+  border-radius: 20px;
+  background: white;
+  color: var(--color-dark-grey);
+  border: 1px solid rgba(152, 147, 218, 0.15);
+}
+
+.btn-small:hover {
+  background: var(--color-deep-charcoal);
+  color: white;
+  border-color: var(--color-deep-charcoal);
+}
+
+.btn-small.btn-edit {
+  color: var(--color-lav-ash);
+}
+.btn-small.btn-edit:hover {
+  background: var(--grad-want);
+  color: var(--color-deep-charcoal);
+  border-color: transparent;
+}
+
+.btn-small.btn-danger {
+  color: #ba6879;
+}
+.btn-small.btn-danger:hover {
+  background: var(--grad-danger);
+  color: white;
+  border-color: transparent;
+}
+
+/* ==========================================================================
+   FANCY FORM INTERFACES (ADD & EDIT UNIFIED IN PERIWINKLE)
+   ========================================================================== */
+/* Translucent frosted container card for forms */
+.snack-form {
+  background: rgba(255, 255, 255, 0.52);
+  backdrop-filter: blur(25px);
+  -webkit-backdrop-filter: blur(25px);
+  padding: 40px;
+  border-radius: 28px;
+  border: 1px solid var(--glass-border);
+  max-width: 440px;
+  margin: 0 auto;
+  box-shadow: 0 15px 40px rgba(152, 147, 218, 0.12);
+  transition: all 0.4s ease;
+}
+
+/* Smooth neon pulse on the card layout during hover */
+.snack-form:hover {
+  background: rgba(255, 255, 255, 0.68);
+  box-shadow: 0 20px 50px var(--hologram-glow);
+}
+
+.form-group {
+  margin-bottom: 24px;
+}
+
+.form-group label {
+  display: block;
+  margin-bottom: 10px;
+  font-size: 0.8rem;
+  font-weight: 600;
+  color: var(--color-lav-ash);
+  letter-spacing: 0.8px;
+  text-transform: lowercase;
+}
+
+/* Beautiful custom input text boxes */
+.form-group input {
+  width: 100%;
+  padding: 15px;
+  box-sizing: border-box;
+  border: 1px solid rgba(152, 147, 218, 0.18);
+  border-radius: 14px;
+  background: rgba(255, 255, 255, 0.6);
+  color: var(--color-deep-charcoal);
+  font-size: 0.95rem;
+  transition: all 0.3s cubic-bezier(0.165, 0.84, 0.44, 1);
+}
+
+/* Extended Periwinkle Glow when typing inside input boxes */
+.form-group input:focus {
+  outline: none;
+  border-color: var(--color-mid-peri);
+  background: white;
+  box-shadow: 0 0 0 5px rgba(152, 147, 218, 0.3); /* Smooth purple neon halo */
+}
+
+.no-snacks {
+  text-align: center;
+  color: var(--text-muted);
+  grid-column: 1 / -1;
+  padding: 50px 0;
+  font-style: italic;
+}

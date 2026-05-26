@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>edit snack</title>
+  <link rel="stylesheet" href="/style.css">
+</head>
+<body class="form-page">
+
+  <header>
+    <h1>edit snack</h1>
+    <a href="/" class="btn">back to list</a>
+  </header>
+
+  <main>
+    <form action="/edit/<%= index %>" method="POST" class="snack-form">
+      
+      <div class="form-group">
+        <label for="name">snack name</label>
+        <input type="text" id="name" name="name" value="<%= snack.name %>" required autocomplete="off">
+      </div>
+
+      <div class="form-group">
+        <label for="image">image url</label>
+        <input type="url" id="image" name="image" value="<%= snack.image %>" required autocomplete="off">
+      </div>
+
+      <button type="submit" class="btn btn-submit">update</button>
+    </form>
+  </main>
+
+</body>
+</html>

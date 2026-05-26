@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Snack List</title>
+  <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+  <header>
+    <h1>snack list</h1>
+    <div class="actions">
+      <a href="/add" class="btn btn-add">+ add snack</a>
+    </div>
+  </header>
+
+  <main>
+    <div class="filter-container">
+      <a href="/" class="filter-link <%= !currentFilter ? 'active' : '' %>">All</a> | 
+      <a href="/?filter=not-tried" class="filter-link <%= currentFilter === 'not-tried' ? 'active' : '' %>">Not Tried Yet</a>
+    </div>
+
+    <div class="snack-grid">
+      <% if (snacks.length === 0) { %>
+        <p class="no-snacks">No snacks in your list. Try adding some!</p>
+      <% } else { %>
+        <% snacks.forEach(snack => { %>
+          <div class="snack-card <%= snack.tried ? 'tried' : '' %>">
+            <img src="<%= snack.image %>" alt="<%= snack.name %>" class="snack-img">
+            <div class="snack-info">
+              <h3><%= snack.name %></h3>
+              <span class="status-tag"><%= snack.tried ? 'Tried ✓' : 'Want to Try' %></span>
+              
+              <div class="card-actions">
+                <form action="/toggle-tried/<%= snack.id %>" method="POST" style="display:inline;">
+                  <button type="submit" class="btn btn-small">
+                    <%= snack.tried ? 'Mark Untried' : 'Mark Tried' %>
+                  </button>
+                </form>
+
+                <a href="/edit/<%= snack.id %>" class="btn btn-small btn-edit">Edit</a>
+
+                <form action="/delete/<%= snack.id %>" method="POST" style="display:inline;" onsubmit="return confirm('Delete this snack?');">
+                  <button type="submit" class="btn btn-small btn-danger">Delete</button>
+                </form>
+              </div>
+            </div>
+          </div>
+        <% }) %>
+      <% } %>
+    </div>
+  </main>
+</body>
+</html>
